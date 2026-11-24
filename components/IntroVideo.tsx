@@ -3,12 +3,12 @@
 import { useRef, useState } from "react";
 
 // Subí tu video a public/video/presentacion.mp4 (y opcionalmente una portada a public/video/portada.jpg).
-// Mientras el archivo no exista, se ve el recuadro "Video de presentación".
+// Si el archivo no existe, se ve el recuadro "Video de presentación".
 export default function IntroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [sinVideo, setSinVideo] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [dur, setDur] = useState("1:00");
+  const [dur, setDur] = useState("1:20");
 
   return (
     <div className="player">
@@ -49,7 +49,7 @@ export default function IntroVideo() {
       {sinVideo && (
         <div className="vacio">
           <b>Video de presentación</b>
-          <span>1 minuto · Acá va tu video</span>
+          <span>Acá va tu video</span>
         </div>
       )}
     </div>

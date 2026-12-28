@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { ICONOS } from "@/lib/iconos";
 import { leerFuentes } from "@/lib/contenido";
 
 export const metadata: Metadata = {
+  icons: ICONOS,
   title: "Estilos de edición — Francisco Ramos",
   description: "Estilos de edición explicados con sus recursos en movimiento y las reglas para que tu editor los repita en cada video.",
 };

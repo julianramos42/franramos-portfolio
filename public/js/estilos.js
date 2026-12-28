@@ -1,21 +1,19 @@
-
 (function(){
   const views=[...document.querySelectorAll('[data-view]')];
   function arriba(){ var r=document.documentElement; r.style.scrollBehavior='auto'; window.scrollTo(0,0); requestAnimationFrame(function(){ r.style.scrollBehavior=''; }); }
   function route(){
-    const h=(location.hash||'').replace('#','');
-    const target = ['vox','documental','lujo','biografia','impacto','limpio','reels','premium','finanzas','collage','papel','mixed'].includes(h) ? h : 'estilos';
-    if(target!=='estilos') window.__estilo = {vox:'Explicativo',documental:'Documental',lujo:'Lujo',biografia:'Biografía',impacto:'Impacto',limpio:'Limpio',reels:'Reels',premium:'Premium',finanzas:'Finanzas',collage:'Collage',papel:'Papel',mixed:'Mixed Media'}[target];
+    const h=(location.hash||'').replace('#','').replace(/^mixed$/,'mixed-media');
+    const target = ['vox','documental','lujo','biografia','impacto','limpio','reels','premium','finanzas','collage','papel','mixed-media'].includes(h) ? h : 'estilos';
+    if(target!=='estilos') window.__estilo = {vox:'Explicativo',documental:'Documental',lujo:'Lujo',biografia:'Biografía',impacto:'Impacto',limpio:'Limpio',reels:'Reels',premium:'Premium',finanzas:'Finanzas',collage:'Collage',papel:'Papel','mixed-media':'Mixed Media'}[target];
     if(h==='crear'){ window.dispatchEvent(new Event('estilo')); views.forEach(v=>v.hidden = v.dataset.view!=='estilos'); requestAnimationFrame(()=>document.getElementById('crear').scrollIntoView({behavior:'smooth'})); return; }
     views.forEach(v=>v.hidden = v.dataset.view!==target);
-    if(['vox','documental','lujo','biografia','impacto','limpio','reels','premium','finanzas','collage','papel','mixed','estilos',''].includes(h)) arriba();
+    if(['vox','documental','lujo','biografia','impacto','limpio','reels','premium','finanzas','collage','papel','mixed-media','estilos',''].includes(h)) arriba();
   }
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   window.addEventListener('hashchange',route); route();
   window.addEventListener('load',function(){ var h=(location.hash||'').replace('#',''); if(h===''||h==='estilos') arriba(); });
 
 })();
-
 
 (function(){
   var frase=document.getElementById('c-frase'), out=document.getElementById('c-prompt'), copy=document.getElementById('c-copy');
@@ -40,7 +38,6 @@
   pinta();
 })();
 
-
 document.querySelectorAll('.p3 .cp').forEach(function(b){
   b.addEventListener('click',function(){
     var el=document.getElementById(b.dataset.c), t=el.textContent;
@@ -50,11 +47,53 @@ document.querySelectorAll('.p3 .cp').forEach(function(b){
   });
 });
 
+/* Los clips se cargan y se reproducen solo cuando se ven; al salir de pantalla se pausan y se silencian. */
+(function(){
+  var vs=document.querySelectorAll('.frame.vid video');
+  function boton(v){ return v.id?document.querySelector('.vsonido[data-v="'+v.id+'"]'):null; }
+  function pinta(b,on){ b.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'Sonido activado':'Activar sonido'; }
+  function corre(v){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target;
+      if(e.isIntersecting) corre(v);
+      else { v.pause(); if(!v.muted){ v.muted=true; var b=boton(v); if(b) pinta(b,false); } } }); },{threshold:.15});
+    vs.forEach(function(v){ io.observe(v); });
+  } else vs.forEach(corre);
+  document.querySelectorAll('.hero-frame .vsonido').forEach(function(b){ b.addEventListener('click',function(){
+    var v=document.getElementById(b.dataset.v), on=v.muted; v.muted=!on; if(on){ v.currentTime=0; corre(v); } pinta(b,on); }); });
+})();
 
-document.querySelectorAll('.vsonido').forEach(function(b){
+document.querySelectorAll('.vcontrol .vsonido').forEach(function(b){
   var v=document.getElementById(b.dataset.v), r=b.parentNode.querySelector('.vvol');
   v.volume=parseFloat(r.value);
   r.addEventListener('input',function(){ v.volume=parseFloat(r.value); });
   b.addEventListener('click',function(){ var on=v.muted;
     v.muted=!on; if(on){ v.currentTime=0; v.play(); } b.setAttribute('aria-pressed',on); b.textContent=on?'Sonido activado':'Activar sonido'; r.hidden=!on; });
 });
+
+/* Entradas con pop chico, de a una y en orden de lectura (sistema Soyfranramos). */
+(function(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var sel = ".hero h1,.hero .lead,.hero .row,.top h1,.top .lead,.top .row-l,.simple h1,.simple .lead,.simple .vmarco,.simple .acciones," +
+            ".scard,.rcard,.p3 li,.enfoque li,.sobre h2,.sobre .txt,.palabra span,.cta,.propio,.vbloque,.player";
+  var io = new IntersectionObserver(function(es){
+    var n = 0;
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target; io.unobserve(el);
+      el.style.setProperty("--d", (n++ * 0.12).toFixed(2) + "s");
+      el.classList.remove("sfr-wait"); el.classList.add("sfr-in");
+    });
+  }, { threshold: 0.12 });
+  function preparar(){
+    document.querySelectorAll(sel).forEach(function(el){
+      if (el.dataset.sfr) return; el.dataset.sfr = 1;
+      if (el.offsetParent === null) return;          // vistas ocultas: se animan al mostrarse
+      el.classList.add("sfr-wait"); io.observe(el);
+    });
+  }
+  preparar();
+  window.addEventListener("hashchange", function(){ setTimeout(function(){
+    document.querySelectorAll("[data-sfr]").forEach(function(el){ if (!el.classList.contains("sfr-in") && !el.classList.contains("sfr-wait")) delete el.dataset.sfr; });
+    preparar(); }, 30); });
+})();

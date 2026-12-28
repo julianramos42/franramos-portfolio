@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { ICONOS } from "@/lib/iconos";
 import { leerFuentes } from "@/lib/contenido";
 
 export const metadata: Metadata = {
+  icons: ICONOS,
   title: "Tu estilo de edición — Francisco Ramos",
   description: "Subí tus referencias y Claude arma tu estilo de edición propio: un SOP en PDF con cada regla dibujada, animaciones de ejemplo y una ficha para que cualquier editor lo replique.",
 };

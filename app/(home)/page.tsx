@@ -1,10 +1,12 @@
+import Script from "next/script";
 import Carrusel from "@/components/Carrusel";
 import IntroVideo from "@/components/IntroVideo";
-import { ArrowIcon } from "@/components/Icons";
+import { ArrowIcon, IgIcon, MailIcon } from "@/components/Icons";
 import { PERSONAS } from "@/data/personas";
 import ScrollTop from "@/components/ScrollTop";
 
 const MAIL = "mailto:hola@soyfranramos.com";
+const INSTAGRAM = "https://www.instagram.com/soyfranramos/";
 
 export default function Home() {
   return (
@@ -26,7 +28,7 @@ export default function Home() {
 
       <main>
         <section className="wrap hero" id="inicio">
-          <span className="pill mono">Postproducción audiovisual</span>
+          <span className="pill mono">Postproducción de contenido</span>
           <h1>
             <span className="l">¿Vas a seguir persiguiendo editores</span>{" "}
             <span className="l">o empezamos a trabajar juntos?</span>
@@ -61,7 +63,7 @@ export default function Home() {
           <div className="enfoque">
             <span className="mono">Enfoque</span>
             <ul>
-              <li>Edición escalable</li>
+              <li>Producción escalable</li>
               <li>Estándar de calidad</li>
               <li>Procesos claros</li>
               <li>Comunicación fluida</li>
@@ -86,7 +88,7 @@ export default function Home() {
             <h2>Si llegaste hasta acá, probablemente ya sabés lo que necesitás</h2>
             <p>Contame qué estás produciendo y vemos si tiene sentido trabajar juntos.</p>
             <div className="row">
-              <a href={MAIL} className="btn btn-light">
+              <a href={INSTAGRAM} target="_blank" rel="noopener" className="btn btn-light">
                 Contactar <ArrowIcon />
               </a>
             </div>
@@ -104,9 +106,18 @@ export default function Home() {
               <span>Postproducción audiovisual</span>
             </div>
           </div>
+          <div className="redes">
+            <a className="btn btn-ghost" href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram">
+              <IgIcon />@soyfranramos
+            </a>
+            <a className="btn btn-ghost" href={MAIL}>
+              <MailIcon />hola@soyfranramos.com
+            </a>
+          </div>
           <span className="mono">© 2026 — Todos los derechos reservados</span>
         </div>
       </footer>
+      <Script src="/js/inicio.js" strategy="afterInteractive" />
     </>
   );
 }

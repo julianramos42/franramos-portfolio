@@ -1188,7 +1188,9 @@ hr.sep{border-top-color:#ededed}
 /* NAV */
 .nav-inner{background:rgba(255,255,255,.86);border:1px solid #ededed;box-shadow:var(--shadow-soft)}
 .brand{color:var(--ink)}
-.badge{background:var(--gray-bg);border:0;color:var(--gray-text);font-weight:700}
+/* Logo: punto blanco sobre negro, igual que el ícono de la pestaña */
+.badge{background:#111;border:0;border-radius:25%}
+.badge::before{content:"";width:56%;height:56%;border-radius:50%;background:#fff}
 .links{color:var(--ink-muted);font-weight:500}
 .links a:hover,.links a[aria-current]{color:var(--ink)}
 
@@ -1289,3 +1291,6 @@ hr.sep{border-top-color:#ededed}
 
 /* Botón de sonido junto al volumen, en una sola línea */
 .vcontrol .vsonido{position:static;white-space:nowrap}
+
+/* Menú en celular: que el botón no se salga */
+@media (max-width:680px){.nav-inner .btn svg{display:none}}

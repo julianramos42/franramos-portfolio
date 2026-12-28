@@ -100,7 +100,7 @@ export default function Home() {
       <footer className="wrap">
         <div className="foot">
           <div className="who">
-            <span className="badge">FR</span>
+            <span className="badge" aria-hidden="true" />
             <div>
               <b>Francisco Ramos</b>
               <span>Postproducción audiovisual</span>
@@ -114,7 +114,7 @@ export default function Home() {
               <MailIcon />hola@soyfranramos.com
             </a>
           </div>
-          <span className="mono">© 2026 — Todos los derechos reservados</span>
+          <span className="mono">© 2027 — Todos los derechos reservados</span>
         </div>
       </footer>
       <Script src="/js/inicio.js" strategy="afterInteractive" />

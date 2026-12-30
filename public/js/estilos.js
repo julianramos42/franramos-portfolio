@@ -106,7 +106,7 @@ document.querySelectorAll('.vcontrol .vsonido').forEach(function(b){
   try{ fav=JSON.parse(localStorage.getItem('sfr-recursos')||'{}')||{}; }catch(e){}
   function guardar(){ try{ localStorage.setItem('sfr-recursos',JSON.stringify(fav)); }catch(e){} }
   function visibles(){ return [].slice.call(grid.children).filter(function(c){ return !c.hidden; }); }
-  function pinta(){ cs.forEach(function(c){ var on=!!fav[c.dataset.k]; c.querySelector('.vfav').setAttribute('aria-pressed',on); c.hidden=fi==='*'?!on:!!fi&&c.dataset.m!==fi; });
+  function pinta(){ cs.forEach(function(c){ var on=!!fav[c.dataset.k]; c.querySelector('.vfav').setAttribute('aria-pressed',on); c.hidden=fi==='*'?!on:fi==='~'?!c.dataset.es:!!fi&&c.dataset.m!==fi; });
     $('vnfav').textContent=cs.filter(function(c){return fav[c.dataset.k]}).length; $('vvacio').hidden=!(fi==='*'&&!visibles().length);
     if(act){ var s=!!fav[act.dataset.k]; $('vfg').setAttribute('aria-pressed',s); $('vfg').textContent=s?'Guardado':'Guardar'; } }
   function cambia(c){ if(fav[c.dataset.k]) delete fav[c.dataset.k]; else fav[c.dataset.k]=1; guardar(); pinta(); }
@@ -116,21 +116,21 @@ document.querySelectorAll('.vcontrol .vsonido').forEach(function(b){
   $('vmezclar').addEventListener('click',function(){ var m=this.dataset.on!=='1', a=orden.slice();
     if(m) for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),x=a[i]; a[i]=a[j]; a[j]=x; }
     a.forEach(function(c){ grid.appendChild(c); }); this.dataset.on=m?'1':''; this.textContent=m?'Volver al orden':'Mezclar'; $('vcuenta').textContent=m?'Mezclados, para encontrar algo distinto.':'Ordenados como un guion: del gancho al cierre.'; });
-  function abre(c){ act=c; var o=c.dataset, s=c.querySelector('video'); v.poster=s.poster; v.src=s.getAttribute('src').replace('.mp4','-hd.mp4'); $('vfm').textContent=o.n+' · '+o.m+' · '+o.tipo; $('vft').textContent=o.t; $('vff').textContent='«'+o.f+'»'; $('vfe').textContent=o.e; $('vfs').textContent=o.s; $('vfc').textContent=o.c; $('vfp').textContent='Copiar pedido para Claude'; if($('vfx1')) $('vfx1').remove(); pinta(); if(!d.open) d.showModal(); d.scrollTop=0; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  function abre(c){ act=c; var o=c.dataset, s=c.querySelector('video'); v.poster=s.poster; v.src=s.getAttribute('src').replace('.mp4','-hd.mp4'); $('vfm').textContent=o.n+' · '+o.m+' · '+o.tipo; $('vft').textContent=o.t; $('vfes').hidden=!o.es; if(o.es){ $('vfes').textContent='Ver Estilo '+o.es; $('vfes').href='#'+o.eh; } $('vff').textContent='«'+o.f+'»'; $('vfe').textContent=o.e; $('vfs').textContent=o.s; $('vfc').textContent=o.c; $('vfp').textContent='Copiar pedido para Claude'; if($('vfx1')) $('vfx1').remove(); pinta(); if(!d.open) d.showModal(); d.scrollTop=0; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
   function paso(n){ var a=visibles(), i=a.indexOf(act); if(a.length) abre(a[(i+n+a.length)%a.length]); }
   grid.addEventListener('click',function(e){ var c=e.target.closest('.vcard'); if(!c) return; if(e.target.closest('.vfav')) cambia(c); else if(e.target.closest('.vabrir')) abre(c); });
   $('vfa').addEventListener('click',function(){ paso(-1); }); $('vfz').addEventListener('click',function(){ paso(1); }); $('vfx').addEventListener('click',function(){ d.close(); });
-  $('vfl').addEventListener('click',function(){ d.close(); }); $('vfg').addEventListener('click',function(){ cambia(act); });
+  $('vfl').addEventListener('click',function(){ d.close(); }); $('vfes').addEventListener('click',function(){ d.close(); }); $('vfg').addEventListener('click',function(){ cambia(act); });
   d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
   d.addEventListener('close',function(){ v.pause(); });
   d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') paso(1); if(e.key==='ArrowLeft') paso(-1); });
   $('vfp').addEventListener('click',function(){ var o=act.dataset, b=this;
-    var t='Usá la skill estilos-de-edicion.\nMi frase: «[escribí acá tu frase]»\nRecurso: '+o.t+' ('+o.tipo.toLowerCase()+'), como en el ejemplo «'+o.f+'».\nEntra: '+o.e+'\nSale: '+o.s+'\nCriterio: '+o.c+'\nEstilo: [elegí uno]\nSi te falta un dato, preguntame antes de empezar.';
+    var t='Usá la skill estilos-de-edicion.\nMi frase: «[escribí acá tu frase]»\nRecurso: '+o.t+' ('+o.tipo.toLowerCase()+'), como en el ejemplo «'+o.f+'».\nEntra: '+o.e+'\nSale: '+o.s+'\nCriterio: '+o.c+'\nEstilo: '+(o.es||'[elegí uno]')+'\nSi te falta un dato, preguntame antes de empezar.';
     function ok(){ b.textContent='Copiado'; setTimeout(function(){ b.textContent='Copiar pedido para Claude'; },1600); }
     function mal(){ var x=$('vfx1')||document.createElement('textarea'); x.id='vfx1'; x.readOnly=true; x.value=t; b.parentNode.after(x); x.focus(); x.select(); }
     if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok,mal); else mal(); });
-  /* en la galería se repite solo el tramo del recurso; la ficha muestra la edición entera */
-  cs.forEach(function(c){ var x=c.querySelector('video'), A=.25, Z=.8; function ini(){ if(x.duration) x.currentTime=x.duration*A; }
+  /* en la galería se repite solo el tramo del recurso; la ficha lo muestra entero */
+  cs.forEach(function(c){ if('full' in c.dataset) return; var x=c.querySelector('video'), A=.25, Z=.8; function ini(){ if(x.duration) x.currentTime=x.duration*A; }
     x.addEventListener('loadedmetadata',ini); x.addEventListener('timeupdate',function(){ if(x.duration&&x.currentTime>x.duration*Z) ini(); }); });
   pinta();
 })();

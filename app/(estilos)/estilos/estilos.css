@@ -1294,3 +1294,21 @@ hr.sep{border-top-color:#ededed}
 
 /* Menú en celular: que el botón no se salga */
 @media (max-width:680px){.nav-inner .btn svg{display:none}}
+
+/* Recursos */
+.cambio{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#f1f2f5;justify-self:start}
+.cambio a{padding:10px 22px;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink-muted);transition:background .2s,color .2s}
+.cambio a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.09)}
+.filtros{position:sticky;top:78px;z-index:20;padding:10px 0;margin-top:4px;background:linear-gradient(rgba(255,255,255,.94) 80%,rgba(255,255,255,0))}
+@media (min-width:1021px){.filtros .wrap{flex-wrap:wrap}}
+.filtros .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-top:4px;padding-bottom:4px}.filtros .wrap::-webkit-scrollbar{display:none}
+.filtros button{flex:none;border:0;cursor:pointer;font:600 14px/1 var(--sans);color:var(--ink);background:#fff;border-radius:999px;padding:12px 17px;box-shadow:0 3px 12px rgba(0,0,0,.09)}
+.filtros button i{font-style:normal;color:var(--ink-muted);font-weight:500;margin-left:4px}
+.filtros button[aria-pressed="true"]{background:var(--ink);color:#fff}.filtros button[aria-pressed="true"] i{color:#c9c9cf}
+.filtros button:focus-visible,.cambio a:focus-visible{outline:3px solid var(--blue-soft);outline-offset:2px}
+.rsec .sec-head p{font-size:16px;max-width:560px;margin-top:8px}.rsec{scroll-margin-top:140px}.rsec[hidden]{display:none}
+.res.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rcard .dest{justify-self:start;font-size:12.5px;font-weight:600;color:var(--blue-text);background:var(--blue-bg);border-radius:999px;padding:6px 11px;margin-top:2px}
+#view-recursos .cta{text-align:center;display:grid;gap:14px;justify-items:center;padding:24px 0 8px}#view-recursos .cta p{color:var(--ink-muted)}
+@media (max-width:1020px){.res.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.res.tres{grid-template-columns:1fr}.filtros{top:70px}}

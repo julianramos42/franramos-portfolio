@@ -3,11 +3,11 @@
   function arriba(){ var r=document.documentElement; r.style.scrollBehavior='auto'; window.scrollTo(0,0); requestAnimationFrame(function(){ r.style.scrollBehavior=''; }); }
   function route(){
     const h=(location.hash||'').replace('#','').replace(/^mixed$/,'mixed-media');
-    const target = ['vox','documental','lujo','biografia','impacto','limpio','reels','premium','finanzas','collage','papel','mixed-media'].includes(h) ? h : 'estilos';
-    if(target!=='estilos') window.__estilo = {vox:'Explicativo',documental:'Documental',lujo:'Lujo',biografia:'Biografía',impacto:'Impacto',limpio:'Limpio',reels:'Reels',premium:'Premium',finanzas:'Finanzas',collage:'Collage',papel:'Papel','mixed-media':'Mixed Media'}[target];
+    const target = ['vox','documental','lujo','biografia','impacto','limpio','reels','premium','finanzas','neon','collage','papel','mixed-media'].includes(h) ? h : 'estilos';
+    if(target!=='estilos') window.__estilo = {vox:'Explicativo',documental:'Documental',lujo:'Lujo',biografia:'Biografía',impacto:'Impacto',limpio:'Limpio',reels:'Reels',premium:'Premium',finanzas:'Finanzas',neon:'Neón',collage:'Collage',papel:'Papel','mixed-media':'Mixed Media'}[target];
     if(h==='crear'){ window.dispatchEvent(new Event('estilo')); views.forEach(v=>v.hidden = v.dataset.view!=='estilos'); requestAnimationFrame(()=>document.getElementById('crear').scrollIntoView({behavior:'smooth'})); return; }
     views.forEach(v=>v.hidden = v.dataset.view!==target);
-    if(['vox','documental','lujo','biografia','impacto','limpio','reels','premium','finanzas','collage','papel','mixed-media','estilos',''].includes(h)) arriba();
+    if(['vox','documental','lujo','biografia','impacto','limpio','reels','premium','finanzas','neon','collage','papel','mixed-media','estilos',''].includes(h)) arriba();
   }
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   window.addEventListener('hashchange',route); route();
